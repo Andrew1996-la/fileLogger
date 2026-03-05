@@ -1,6 +1,7 @@
 package logger
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	"time"
@@ -11,11 +12,15 @@ type FileLogger struct {
 	file string
 }
 
-func NewFileLogger(dir, file string) *FileLogger {
+func NewFileLogger(dir, file string) (*FileLogger, error) {
+	if dir == "" || file == "" {
+		return nil, errors.New("dir or file is empty")
+	}
+
 	return &FileLogger{
 		dir:  dir,
 		file: file,
-	}
+	}, nil
 }
 
 func (l *FileLogger) SetLog() {
